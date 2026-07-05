@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aria: RAG Chatbot &amp; n8n Business Automation for Spacetric — Case Study | Nikhil Sai</title>
+<meta name="description" content="How a RAG chatbot (n8n + Qdrant + OpenAI) and four automation workflows — quote-to-invoice, payment reminders, overdue escalation, weekly digests — removed manual back-office work for an industrial enclosure business.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23101010'/%3E%3Ctext x='7' y='23' font-family='monospace' font-size='20' fill='%2300D4FF'%3E&gt;%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+
+<nav class="site-nav" aria-label="Main">
+  <div class="container">
+    <a class="wordmark" href="/">Nikhil Sai</a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/projects/" aria-current="page">Projects</a></li>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/skills/">Skills</a></li>
+      <li><a class="btn-contact" href="/contact/">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <header class="case-header container">
+    <p class="eyebrow">Case study</p>
+    <h1 class="display-sm">Aria: the AI employee an industrial business didn't have to hire</h1>
+  </header>
+
+  <div class="container">
+    <div class="terminal reveal" role="img" aria-label="Project stack: n8n, Qdrant, OpenAI, Zoho CRM. Deployed at chat.spacetricsolutions.com.">
+      <div class="t-head" aria-hidden="true"><span class="t-dot lit"></span><span class="t-dot"></span><span class="t-dot"></span></div>
+      <pre><span class="prompt">$</span> cat stack
+n8n · Qdrant · OpenAI · Zoho CRM
+<span class="comment"># deployed for the client at chat.spacetricsolutions.com</span></pre>
+    </div>
+
+    <div class="prose">
+      <p class="reveal">Spacetric Solutions makes industrial enclosures. Their bottleneck wasn't manufacturing — it was the back office: answering repetitive product questions, chasing quotes into invoices, chasing invoices into payments. I built them <strong>Aria</strong>, a RAG chatbot backed by a set of n8n automations that now runs that entire loop with zero manual effort from the client.</p>
+
+      <h2 class="reveal">The problem</h2>
+      <p class="reveal">Product questions arrived at all hours and the answers lived across 25+ product catalogs. Quotes had to become invoices by hand. Payment reminders depended on someone remembering. The owner was the automation.</p>
+
+      <h2 class="reveal">How it works</h2>
+      <p class="reveal"><strong>The chatbot:</strong></p>
+      <ul class="reveal">
+        <li>RAG over the full product knowledge base — 25+ catalogs embedded with OpenAI and stored in a <strong>Qdrant</strong> vector database on a self-managed VPS, so answers cite real specs instead of hallucinating them.</li>
+        <li>Persistent session memory, so returning customers continue conversations instead of restarting them.</li>
+        <li>Orchestrated in <strong>n8n</strong>, deployed for the client at chat.spacetricsolutions.com.</li>
+      </ul>
+      <p class="reveal"><strong>The automation suite — four workflows around the chatbot:</strong></p>
+      <ol class="reveal">
+        <li><strong>Quote-to-Invoice:</strong> a confirmed quote becomes an invoice automatically, with lead details upserted to Zoho CRM along the way.</li>
+        <li><strong>Due-date reminders:</strong> invoices chase themselves before they're late.</li>
+        <li><strong>Overdue escalation:</strong> unpaid invoices escalate on a schedule instead of depending on memory.</li>
+        <li><strong>Weekly business digest:</strong> every week the owner gets a summary of leads, quotes, and payments — visibility without a dashboard to check.</li>
+      </ol>
+
+      <h2 class="reveal">Outcome</h2>
+      <p class="reveal">The client's product Q&amp;A, invoicing, and payment follow-up now run without anyone touching them. The owner reads a weekly digest instead of doing the work it describes.</p>
+    </div>
+
+    <div class="case-cta reveal">
+      <p><strong>Have a back office that runs on memory and manual effort?</strong></p>
+      <a class="liquid-btn" href="/contact/"><span class="liquid-glass" aria-hidden="true"></span><span class="liquid-label"><span class="prompt">&gt;</span>Get in touch</span></a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <ul class="footer-links">
+      <li><a href="mailto:nikhilsai151416@gmail.com">Email</a></li>
+      <li><a href="https://wa.me/917013079158">WhatsApp</a></li>
+      <li><a href="https://www.linkedin.com/in/nikhilsai151416/">LinkedIn</a></li>
+      <li><a href="https://github.com/NSK-394">GitHub</a></li>
+    </ul>
+    <p class="footer-colophon">© 2026 Nikhil Sai — nikhilsai.uk</p>
+  </div>
+</footer>
+
+<script src="/assets/js/main.js"></script>
+</body>
+</html>

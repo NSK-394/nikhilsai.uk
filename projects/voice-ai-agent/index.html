@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Multi-Language Voice AI Lead Qualification Agent — Case Study | Nikhil Sai</title>
+<meta name="description" content="Building a multi-tenant voice AI agent that qualifies sales leads over the phone, expanding to Hindi, Tamil, Telugu, and Kannada — FastAPI, Vapi, Claude, and Sarvam TTS, self-hosted on a Hetzner VPS. An ongoing project with the core loop proven in production testing.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23101010'/%3E%3Ctext x='7' y='23' font-family='monospace' font-size='20' fill='%2300D4FF'%3E&gt;%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+
+<nav class="site-nav" aria-label="Main">
+  <div class="container">
+    <a class="wordmark" href="/">Nikhil Sai</a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/projects/" aria-current="page">Projects</a></li>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/skills/">Skills</a></li>
+      <li><a class="btn-contact" href="/contact/">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <header class="case-header container">
+    <p class="eyebrow">Case study</p>
+    <h1 class="display-sm">A voice AI that qualifies leads in four Indian languages</h1>
+    <p class="case-status">Ongoing project</p>
+  </header>
+
+  <div class="container">
+    <div class="terminal reveal" role="img" aria-label="Project stack: FastAPI, Vapi, Claude, Sarvam TTS, Hetzner VPS. Status: ongoing.">
+      <div class="t-head" aria-hidden="true"><span class="t-dot lit"></span><span class="t-dot"></span><span class="t-dot"></span></div>
+      <pre><span class="prompt">$</span> cat stack
+FastAPI · Vapi · Claude · Sarvam TTS · Hetzner VPS
+<span class="comment"># status: ongoing — core loop proven in production testing</span></pre>
+    </div>
+
+    <div class="prose">
+      <p class="reveal">Businesses in India lose leads for a mundane reason: nobody calls them back fast enough, and when someone does, the conversation often isn't in the customer's language. I'm building a voice AI agent that solves both — it calls leads within moments, holds a natural qualification conversation, and files the result where the sales team already works. The core loop is proven end to end in production testing; multi-tenant, multi-language support in Hindi, Tamil, Telugu, and Kannada is the active build.</p>
+
+      <h2 class="reveal">The problem</h2>
+      <p class="reveal">Lead qualification is repetitive, time-sensitive, and multilingual — a bad fit for a small human team and a good fit for a well-built agent. The system also had to be <strong>multi-tenant</strong>: one deployment serving multiple businesses, each with its own scripts, qualification rules, and lead sheets, fully isolated from each other.</p>
+
+      <h2 class="reveal">How it works</h2>
+      <ul class="reveal">
+        <li><strong>Telephony and speech:</strong> Vapi handles the call, speech-to-text, and turn-taking.</li>
+        <li><strong>Conversation:</strong> Claude drives the live conversation — asking qualification questions, handling objections, staying on script per tenant.</li>
+        <li><strong>Regional languages (active build):</strong> Sarvam TTS (bulbul:v3) gives the agent natural speech in Hindi, Tamil, Telugu, and Kannada — the difference between &ldquo;a robot called me&rdquo; and a conversation.</li>
+        <li><strong>Post-call classification:</strong> GPT-4o-mini reads the full transcript after the call and classifies the lead (qualified / not qualified / callback), keeping the expensive reasoning out of the latency-critical path.</li>
+        <li><strong>Enrichment:</strong> Context.dev enriches company details mid-call, so the agent knows who it's talking to.</li>
+        <li><strong>Storage and handoff:</strong> SQLite for call state, automatic export of qualified leads to each tenant's Google Sheet.</li>
+        <li><strong>Infra:</strong> A FastAPI webhook server self-hosted on a Hetzner VPS — no managed platform, full control over the stack.</li>
+      </ul>
+
+      <h2 class="reveal">What made it hard</h2>
+      <p class="reveal">Two models with different jobs (conversation vs. classification), per-tenant isolation of prompts and data, and the unforgiving latency budget of a live phone call. Voice AI fails visibly — a two-second pause feels broken — so the architecture separates everything that can happen after the call from the little that must happen during it.</p>
+
+      <h2 class="reveal">Where it stands</h2>
+      <p class="reveal">The full loop is confirmed working in production testing: call placed → qualification conversation → transcript classified → qualified lead lands in the client's Google Sheet, untouched by human hands. The active work is the multi-tenant, multi-language rollout — Sarvam TTS (bulbul:v3) for Hindi, Tamil, Telugu, and Kannada, with per-tenant scripts, rules, and lead sheets. This is a live, evolving build, and this page will grow with it.</p>
+    </div>
+
+    <div class="case-cta reveal">
+      <p><strong>Want a voice agent qualifying your leads?</strong></p>
+      <a class="liquid-btn" href="/contact/"><span class="liquid-glass" aria-hidden="true"></span><span class="liquid-label"><span class="prompt">&gt;</span>Get in touch</span></a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <ul class="footer-links">
+      <li><a href="mailto:nikhilsai151416@gmail.com">Email</a></li>
+      <li><a href="https://wa.me/917013079158">WhatsApp</a></li>
+      <li><a href="https://www.linkedin.com/in/nikhilsai151416/">LinkedIn</a></li>
+      <li><a href="https://github.com/NSK-394">GitHub</a></li>
+    </ul>
+    <p class="footer-colophon">© 2026 Nikhil Sai — nikhilsai.uk</p>
+  </div>
+</footer>
+
+<script src="/assets/js/main.js"></script>
+</body>
+</html>

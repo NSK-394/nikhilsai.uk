@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Splitwise Clone — Full-Stack Expense Splitting App (React, Node, MongoDB) | Nikhil Sai</title>
+<meta name="description" content="A full-stack Splitwise-style expense splitter with JWT auth and a debt-simplification algorithm, self-deployed with Cloudflare Tunnel and Nginx on a VPS. Live at splitwise.nikhilsai.uk.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23101010'/%3E%3Ctext x='7' y='23' font-family='monospace' font-size='20' fill='%2300D4FF'%3E&gt;%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+
+<nav class="site-nav" aria-label="Main">
+  <div class="container">
+    <a class="wordmark" href="/">Nikhil Sai</a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/projects/" aria-current="page">Projects</a></li>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/skills/">Skills</a></li>
+      <li><a class="btn-contact" href="/contact/">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <header class="case-header container">
+    <p class="eyebrow">Case study</p>
+    <h1 class="display-sm">Splitwise, rebuilt from scratch — including the hard part</h1>
+  </header>
+
+  <div class="container">
+    <div class="terminal reveal" role="img" aria-label="Project stack: Node.js, Express, MongoDB, React. Live at splitwise.nikhilsai.uk.">
+      <div class="t-head" aria-hidden="true"><span class="t-dot lit"></span><span class="t-dot"></span><span class="t-dot"></span></div>
+      <pre><span class="prompt">$</span> cat stack
+Node.js · Express · MongoDB · React
+<span class="comment"># live at splitwise.nikhilsai.uk — self-deployed</span></pre>
+    </div>
+
+    <div class="prose">
+      <p class="reveal">Most expense-splitter clones skip the feature that makes Splitwise clever: debt simplification. I didn't. This is a full-stack expense-splitting app whose core is an algorithm that collapses a messy web of who-owes-whom into the <strong>minimum number of settlement transactions</strong> — and it's live at <a href="https://splitwise.nikhilsai.uk">splitwise.nikhilsai.uk</a>.</p>
+
+      <h2 class="reveal">How it works</h2>
+      <ul class="reveal">
+        <li><strong>Frontend:</strong> React — groups, expenses, balances, settlement suggestions.</li>
+        <li><strong>Backend:</strong> Node.js/Express with <strong>JWT authentication</strong> and MongoDB.</li>
+        <li><strong>The algorithm:</strong> computes net balances per person, then matches debtors to creditors so a group of six with fifteen IOUs settles in a handful of payments instead.</li>
+      </ul>
+
+      <h2 class="reveal">The deployment is half the project</h2>
+      <p class="reveal">No Vercel, no managed hosting. The app is <strong>self-deployed on a VPS behind Cloudflare Tunnel and Nginx Proxy Manager</strong>, with PM2 keeping it alive. Building that pipeline taught me more than the app did — and it became the reusable deployment pattern behind my client systems, including the <a href="/projects/voice-ai-agent/">voice AI agent</a> and <a href="/projects/spacetric-aria/">Aria</a>.</p>
+
+      <h2 class="reveal">Try it</h2>
+      <p class="reveal">It's live: <strong><a href="https://splitwise.nikhilsai.uk">splitwise.nikhilsai.uk</a></strong> · Code on <a href="https://github.com/NSK-394">GitHub</a>.</p>
+    </div>
+
+    <div class="case-cta reveal">
+      <p><strong>Want to talk full-stack or infra?</strong></p>
+      <a class="liquid-btn" href="/contact/"><span class="liquid-glass" aria-hidden="true"></span><span class="liquid-label"><span class="prompt">&gt;</span>Get in touch</span></a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <ul class="footer-links">
+      <li><a href="mailto:nikhilsai151416@gmail.com">Email</a></li>
+      <li><a href="https://wa.me/917013079158">WhatsApp</a></li>
+      <li><a href="https://www.linkedin.com/in/nikhilsai151416/">LinkedIn</a></li>
+      <li><a href="https://github.com/NSK-394">GitHub</a></li>
+    </ul>
+    <p class="footer-colophon">© 2026 Nikhil Sai — nikhilsai.uk</p>
+  </div>
+</footer>
+
+<script src="/assets/js/main.js"></script>
+</body>
+</html>

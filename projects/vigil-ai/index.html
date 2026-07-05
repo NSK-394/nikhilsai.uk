@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vigil AI: Agentic API Threat Detection with Isolation Forest — Case Study | Nikhil Sai</title>
+<meta name="description" content="Vigil AI combines an Isolation Forest anomaly model with a multi-agent Observe → Reason → Decide → Act loop to detect and respond to API abuse. Validated on 10,000+ simulated requests and launched on Product Hunt.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23101010'/%3E%3Ctext x='7' y='23' font-family='monospace' font-size='20' fill='%2300D4FF'%3E&gt;%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+
+<nav class="site-nav" aria-label="Main">
+  <div class="container">
+    <a class="wordmark" href="/">Nikhil Sai</a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/projects/" aria-current="page">Projects</a></li>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/skills/">Skills</a></li>
+      <li><a class="btn-contact" href="/contact/">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <header class="case-header container">
+    <p class="eyebrow">Case study</p>
+    <h1 class="display-sm">Vigil AI: teaching an agent to watch your API</h1>
+  </header>
+
+  <div class="container">
+    <div class="terminal reveal" role="img" aria-label="Project stack: Python, Isolation Forest, FastAPI, Streamlit. Launched on Product Hunt.">
+      <div class="t-head" aria-hidden="true"><span class="t-dot lit"></span><span class="t-dot"></span><span class="t-dot"></span></div>
+      <pre><span class="prompt">$</span> cat stack
+Python · Isolation Forest · FastAPI · Streamlit
+<span class="comment"># launched publicly on Product Hunt</span></pre>
+    </div>
+
+    <div class="prose">
+      <p class="reveal">APIs get abused quietly — scraping, credential stuffing, enumeration — and pure ML anomaly detection has a known weakness: it flags things without understanding them. Vigil AI is my answer: an <strong>agentic threat-detection platform</strong> where an Isolation Forest model does the fast statistical filtering and a multi-agent loop does what an analyst would do next — look closer, reason, decide, act.</p>
+
+      <h2 class="reveal">How it works</h2>
+      <p class="reveal">The system runs a closed <strong>Observe → Reason → Decide → Act</strong> loop:</p>
+      <ul class="reveal">
+        <li><strong>Observe:</strong> API traffic flows through a FastAPI backend that extracts behavioral features per client.</li>
+        <li><strong>Reason:</strong> An <strong>Isolation Forest</strong> model scores anomalies, and rule-based confidence scoring separates &ldquo;weird but fine&rdquo; from &ldquo;weird and hostile.&rdquo;</li>
+        <li><strong>Decide:</strong> The agent loop weighs the anomaly score against <strong>offender memory</strong> — a repeat offender at medium confidence is treated differently from a first-timer at the same score.</li>
+        <li><strong>Act:</strong> Confirmed abuse gets a response instead of a log line.</li>
+      </ul>
+
+      <h2 class="reveal">Validation</h2>
+      <p class="reveal">I stress-tested the loop against <strong>10,000+ simulated API requests</strong> mixing normal traffic with abuse patterns, tuning until the agent's decisions matched what I'd want an analyst to do.</p>
+
+      <h2 class="reveal">Launch</h2>
+      <p class="reveal">Vigil AI launched publicly on <strong><a href="https://www.producthunt.com/products/vigil-ai/launches/vigil-ai">Product Hunt</a></strong> — shipping a security tool to strangers is a different discipline from shipping coursework. Code on <a href="https://github.com/NSK-394">GitHub</a>.</p>
+      <p class="reveal">This is the project where my two tracks meet: the security thinking from AppSec work and CTFs, and the agentic-systems engineering from my AI builds, in one codebase.</p>
+    </div>
+
+    <div class="case-cta reveal">
+      <p><strong>Curious about the architecture, or want eyes on your API security?</strong></p>
+      <a class="liquid-btn" href="/contact/"><span class="liquid-glass" aria-hidden="true"></span><span class="liquid-label"><span class="prompt">&gt;</span>Get in touch</span></a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <ul class="footer-links">
+      <li><a href="mailto:nikhilsai151416@gmail.com">Email</a></li>
+      <li><a href="https://wa.me/917013079158">WhatsApp</a></li>
+      <li><a href="https://www.linkedin.com/in/nikhilsai151416/">LinkedIn</a></li>
+      <li><a href="https://github.com/NSK-394">GitHub</a></li>
+    </ul>
+    <p class="footer-colophon">© 2026 Nikhil Sai — nikhilsai.uk</p>
+  </div>
+</footer>
+
+<script src="/assets/js/main.js"></script>
+</body>
+</html>

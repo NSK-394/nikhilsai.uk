@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnostic Center Billing &amp; Admin Dashboard — Production Case Study | Nikhil Sai</title>
+<meta name="description" content="A full-stack billing platform (React, Node.js, PostgreSQL) in daily production use at a diagnostic center — real patient bills, a 47+ test catalog, multi-clinic support, and revenue analytics tracking ₹1,18,000+.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23101010'/%3E%3Ctext x='7' y='23' font-family='monospace' font-size='20' fill='%2300D4FF'%3E&gt;%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+
+<nav class="site-nav" aria-label="Main">
+  <div class="container">
+    <a class="wordmark" href="/">Nikhil Sai</a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/projects/" aria-current="page">Projects</a></li>
+      <li><a href="/about/">About</a></li>
+      <li><a href="/skills/">Skills</a></li>
+      <li><a class="btn-contact" href="/contact/">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+  <header class="case-header container">
+    <p class="eyebrow">Case study</p>
+    <h1 class="display-sm">A billing platform processing real money, every day</h1>
+  </header>
+
+  <div class="container">
+    <div class="terminal reveal" role="img" aria-label="Project stack: React, Node.js, PostgreSQL, REST API. Status: in production.">
+      <div class="t-head" aria-hidden="true"><span class="t-dot lit"></span><span class="t-dot"></span><span class="t-dot"></span></div>
+      <pre><span class="prompt">$</span> cat stack
+React · Node.js · PostgreSQL · REST API
+<span class="comment"># status: in production, used daily</span></pre>
+    </div>
+
+    <div class="prose">
+      <p class="reveal">This is the project I point to when someone asks whether student projects can be production software. It's a full-stack billing and admin dashboard for a diagnostic center — and it's in active daily use, processing real patient bills.</p>
+
+      <h2 class="reveal">The problem</h2>
+      <p class="reveal">Diagnostic centers bill dozens of test types across walk-ins and multiple clinic locations. Doing that on paper or spreadsheets means slow checkouts, pricing errors, and no picture of revenue. The center needed billing that was fast at the front desk and legible to the owner.</p>
+
+      <h2 class="reveal">How it works</h2>
+      <ul class="reveal">
+        <li><strong>Frontend:</strong> React — a billing screen built for speed of entry, because the person using it has a patient standing in front of them.</li>
+        <li><strong>Backend:</strong> Node.js with a REST API over <strong>PostgreSQL</strong> — relational integrity matters when the rows are money.</li>
+        <li><strong>Catalog:</strong> 47+ diagnostic tests with structured pricing.</li>
+        <li><strong>Multi-clinic:</strong> one platform, multiple locations, cleanly separated.</li>
+        <li><strong>Analytics:</strong> a revenue dashboard that has tracked <strong>₹1,18,000+</strong> in billing so far — the owner sees daily and cumulative revenue instead of guessing.</li>
+      </ul>
+
+      <h2 class="reveal">What made it hard</h2>
+      <p class="reveal">Billing software has no tolerance for &ldquo;mostly correct.&rdquo; Totals, catalog prices, and multi-clinic separation have to be right on every bill, and the UI has to be fast enough that the software never becomes the queue.</p>
+
+      <h2 class="reveal">Outcome</h2>
+      <p class="reveal">In production, used daily, tracking over ₹1,18,000 in real billing. When the software handles someone's revenue, &ldquo;it works on my machine&rdquo; stops being a sentence you can say.</p>
+    </div>
+
+    <div class="case-cta reveal">
+      <p><strong>Need internal software your business can actually run on?</strong></p>
+      <a class="liquid-btn" href="/contact/"><span class="liquid-glass" aria-hidden="true"></span><span class="liquid-label"><span class="prompt">&gt;</span>Get in touch</span></a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <ul class="footer-links">
+      <li><a href="mailto:nikhilsai151416@gmail.com">Email</a></li>
+      <li><a href="https://wa.me/917013079158">WhatsApp</a></li>
+      <li><a href="https://www.linkedin.com/in/nikhilsai151416/">LinkedIn</a></li>
+      <li><a href="https://github.com/NSK-394">GitHub</a></li>
+    </ul>
+    <p class="footer-colophon">© 2026 Nikhil Sai — nikhilsai.uk</p>
+  </div>
+</footer>
+
+<script src="/assets/js/main.js"></script>
+</body>
+</html>
